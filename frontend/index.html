@@ -1,0 +1,203 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriVision Padi — AI Deteksi Penyakit Daun Padi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/variables.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/print.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="/assets/images/logo_agrivision.svg" alt="Logo AgriVision" />
+        <div>
+          <h1>AgriVision <span>Padi</span></h1>
+          <p>Hybrid ResNet50 vs EfficientNetB0 &amp; Explainable AI (Grad-CAM)</p>
+        </div>
+      </div>
+      <div class="status-pill" id="serverStatusPill">
+        <span class="dot"></span>
+        <span id="serverStatusText">Memeriksa server AI...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <div>
+      <section class="card upload-panel">
+        <div class="card-header">
+          <h2>1. Unggah Citra Daun Padi</h2>
+          <span class="badge-subtle">JPG / PNG / WEBP</span>
+        </div>
+
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept="image/*" hidden />
+          <div id="dropzonePrompt">
+            <div class="upload-circle">📸</div>
+            <h3>Tarik &amp; lepaskan foto daun di sini</h3>
+            <p>atau klik area ini untuk memilih foto dari laptop</p>
+            <button type="button" class="btn btn-primary" id="browseBtn">Pilih Gambar Daun</button>
+          </div>
+          <div class="preview-wrapper hidden" id="previewWrapper">
+            <img id="previewImage" alt="Pratinjau Daun Padi" />
+            <div class="preview-actions">
+              <span id="selectedFileName">daun_padi.jpg</span>
+              <button type="button" class="btn btn-ghost" id="resetBtn">Ganti Foto</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-accent btn-full" id="analyzeBtn" disabled>
+          <span id="analyzeBtnText">Mulai Analisis AI (ResNet50 vs EfficientNetB0)</span>
+          <span class="spinner hidden" id="loadingSpinner"></span>
+        </button>
+
+        <div class="sample-section">
+          <p class="sample-title">Atau uji cepat dengan foto sampel dataset:</p>
+          <div class="sample-grid">
+            <button type="button" class="sample-btn" data-sample="/assets/images/sample_leaves/bacterial_blight.jpg" data-name="bacterial_blight.jpg">Bacterial Blight</button>
+            <button type="button" class="sample-btn" data-sample="/assets/images/sample_leaves/blast.jpg" data-name="blast.jpg">Leaf Blast</button>
+            <button type="button" class="sample-btn" data-sample="/assets/images/sample_leaves/brown_spot.jpg" data-name="brown_spot.jpg">Brown Spot</button>
+            <button type="button" class="sample-btn" data-sample="/assets/images/sample_leaves/tungro.jpg" data-name="tungro.jpg">Virus Tungro</button>
+          </div>
+        </div>
+
+        <div class="error-banner hidden" id="errorBanner"></div>
+      </section>
+
+      <section class="card history-card">
+        <div class="card-header">
+          <h3>Riwayat Diagnosis (SQLite)</h3>
+          <button type="button" class="btn btn-ghost" id="clearHistoryBtn">Hapus</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </section>
+    </div>
+
+    <section>
+      <div class="card empty-state" id="emptyState">
+        <div class="empty-icon">🔬</div>
+        <h3>Siap Menganalisis Kesehatan Tanaman Padi</h3>
+        <p>Unggah foto daun padi di panel kiri untuk menjalankan inferensi ganda, peta panas <strong>AI X-Ray (Grad-CAM)</strong>, perhitungan tingkat keparahan bercak, dan panduan penanganan.</p>
+      </div>
+
+      <div class="results-content hidden" id="resultsContent">
+        <div class="card diagnosis-hero">
+          <div class="diag-top">
+            <div>
+              <span class="eyebrow">DIAGNOSIS UTAMA (RESNET50)</span>
+              <h2 id="diagnosisTitle">-</h2>
+              <p class="scientific-name" id="scientificPathogen">-</p>
+            </div>
+            <div class="severity-box">
+              <span style="font-size:0.72rem;color:#475569;">Tingkat Keparahan</span>
+              <div class="sev-value-row">
+                <span class="sev-badge" id="severityBadge">-</span>
+                <strong id="infectedPercent">0%</strong>
+              </div>
+              <small style="font-size:0.72rem;color:#475569;">Luas area aktivasi bercak</small>
+            </div>
+          </div>
+          <div class="consensus-bar">
+            <span>Status Konsensus Model: <strong id="agreementStatus">-</strong></span>
+            <button type="button" class="btn btn-ghost" id="printReportBtn">🖨️ Cetak Laporan</button>
+          </div>
+        </div>
+
+        <div class="two-col-cards">
+          <div class="card">
+            <div class="card-header">
+              <h3>2. AI X-Ray (Grad-CAM)</h3>
+              <span class="badge-subtle">Geser slider</span>
+            </div>
+            <div class="xray-container" id="xrayContainer">
+              <img id="xrayGradcamImg" class="xray-img" alt="Grad-CAM Heatmap" />
+              <div class="xray-overlay" id="xrayOverlay">
+                <img id="xrayOriginalImg" class="xray-img" alt="Foto Daun Asli" />
+              </div>
+              <div class="xray-divider" id="xrayDivider"><div class="xray-handle">⇄</div></div>
+              <span class="xray-tag tag-left">Foto Asli</span>
+              <span class="xray-tag tag-right">Fokus AI</span>
+            </div>
+            <input type="range" min="0" max="100" value="50" class="xray-range" id="xraySlider" />
+            <p class="helper-note">Area merah/kuning menandakan titik bercak yang menjadi dasar keputusan model.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>3. Dual-Model Arena</h3>
+              <span class="badge-subtle">Skor &amp; Kecepatan</span>
+            </div>
+            <div class="model-cards-row">
+              <div class="mini-model-card resnet">
+                <span class="model-tag">ResNet50 (Deep)</span>
+                <strong id="resPredClass">-</strong>
+                <div class="metric-line">
+                  <span>Skor: <b id="resConf">0%</b></span>
+                  <span>Waktu: <b id="resTime">0 ms</b></span>
+                </div>
+              </div>
+              <div class="mini-model-card effnet">
+                <span class="model-tag">EfficientNetB0 (Lite)</span>
+                <strong id="effPredClass">-</strong>
+                <div class="metric-line">
+                  <span>Skor: <b id="effConf">0%</b></span>
+                  <span>Waktu: <b id="effTime">0 ms</b></span>
+                </div>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="comparisonChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>4. Rekomendasi Penanganan Agronomis</h3>
+            <span class="badge-green">Panduan Lapangan</span>
+          </div>
+          <div class="symptom-grid">
+            <div class="info-box">
+              <h4>Gejala Klinis</h4>
+              <p id="symptomsText">-</p>
+            </div>
+            <div class="info-box warning">
+              <h4>Dampak Jika Dibiarkan</h4>
+              <p id="impactText">-</p>
+            </div>
+          </div>
+          <div class="action-columns">
+            <div class="action-group">
+              <h4>🌱 Tindakan Kultur Teknis &amp; Organik</h4>
+              <ul id="organicList"></ul>
+            </div>
+            <div class="action-group">
+              <h4>🧪 Pengendalian Terukur &amp; Pencegahan</h4>
+              <ul id="chemicalList"></ul>
+              <ul id="preventionList" class="prevention-sublist"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api_client.js"></script>
+  <script src="/assets/js/upload_handler.js"></script>
+  <script src="/assets/js/xray_slider.js"></script>
+  <script src="/assets/js/charts_manager.js"></script>
+  <script src="/assets/js/history_manager.js"></script>
+  <script src="/assets/js/report_exporter.js"></script>
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>

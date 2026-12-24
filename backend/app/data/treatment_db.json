@@ -1,0 +1,82 @@
+{
+  "bacterialblight": {
+    "disease_name_id": "Hawar Daun Bakteri (Kresek)",
+    "scientific_pathogen": "Bakteri Xanthomonas oryzae pv. oryzae",
+    "symptoms_summary": "Garis basah kekuningan hingga abu-abu di tepi daun yang meluas ke pangkal dan mengering seperti terbakar.",
+    "impact_if_untreated": "Menghambat pengisian bulir gabah, menyebabkan gabah hampa, dan menurunkan hasil panen 30%-50%.",
+    "organic_cultural_actions": [
+      "Kurangi pupuk Nitrogen (Urea) berlebih dan seimbangkan dengan Kalium (KCl).",
+      "Lakukan pengeringan lahan berkala (intermittent irrigation) untuk menekan kelembapan.",
+      "Aplikasikan agen hayati Corynebacterium atau Paenibacillus polymyxa."
+    ],
+    "chemical_active_ingredients": [
+      "Bakterisida berbahan aktif Tembaga Hidroksida (Copper Hydroxide)",
+      "Asam Oksolinat (Oxolinic Acid) sesuai dosis anjuran",
+      "Streptomisin Sulfat (khusus serangan berat dengan pengawasan penyuluh)"
+    ],
+    "prevention_tips": [
+      "Gunakan varietas padi tahan HDB seperti Inpari 32 atau Ciherang.",
+      "Hindari pemotongan ujung bibit saat pindah tanam."
+    ]
+  },
+  "blast": {
+    "disease_name_id": "Penyakit Blas Daun (Leaf Blast)",
+    "scientific_pathogen": "Jamur Pyricularia oryzae",
+    "symptoms_summary": "Bercak berbentuk belah ketupat (wajik) berujung runcing dengan pusat abu-abu keputihan dan tepi cokelat kemerahan.",
+    "impact_if_untreated": "Daun mengering total pada fase vegetatif dan berlanjut menjadi patah leher malai saat berbunga.",
+    "organic_cultural_actions": [
+      "Benamkan atau bakar jerami sisa panen yang terinfeksi.",
+      "Terapkan sistem tanam Jajar Legowo untuk memperlancar sirkulasi udara.",
+      "Gunakan agen hayati Trichoderma harzianum atau Pseudomonas fluorescens."
+    ],
+    "chemical_active_ingredients": [
+      "Fungisida berbahan aktif Trisiklazol (Tricyclazole)",
+      "Isoprotiolan (Isoprothiolane) atau Azoksistrobin",
+      "Difenokonazol + Propikonazol"
+    ],
+    "prevention_tips": [
+      "Lakukan perlakuan benih (seed treatment) sebelum semai.",
+      "Hindari jarak tanam terlalu rapat di lahan lembap."
+    ]
+  },
+  "brownspot": {
+    "disease_name_id": "Bercak Cokelat (Brown Spot)",
+    "scientific_pathogen": "Jamur Bipolaris oryzae",
+    "symptoms_summary": "Bercak oval menyerupai biji wijen berwarna cokelat tua dengan lingkaran kuning (halo) di sekelilingnya.",
+    "impact_if_untreated": "Gabah bernoda hitam/mudah patah saat digiling dan menandakan tanah sawah kekurangan Kalium atau Silika.",
+    "organic_cultural_actions": [
+      "Tambahkan bahan organik, pupuk Kalium (K), dan unsur Silika (Si) pada tanah.",
+      "Perbaiki drainase sawah agar tidak terjadi stres air.",
+      "Semprotkan mikroorganisme pengurai spora secara berkala."
+    ],
+    "chemical_active_ingredients": [
+      "Fungisida berbahan aktif Mankozeb 80%",
+      "Propineb atau Karbendazim",
+      "Iprodion pada fase bunting hingga keluar malai"
+    ],
+    "prevention_tips": [
+      "Rendam benih dalam air hangat (53-54 derajat C selama 15 menit) sebelum semai.",
+      "Terapkan pemupukan berimbang berbasis kondisi tanah."
+    ]
+  },
+  "tungro": {
+    "disease_name_id": "Penyakit Virus Tungro",
+    "scientific_pathogen": "Rice Tungro Bacilliform Virus (RTBV) & RTSV (Vektor: Wereng Hijau)",
+    "symptoms_summary": "Daun muda menguning hingga jingga-oranye dari ujung daun disertai tanaman kerdil dan jumlah anakan berkurang.",
+    "impact_if_untreated": "Tanaman gagal membentuk malai dan menular cepat ke seluruh petak melalui vektor wereng hijau.",
+    "organic_cultural_actions": [
+      "Cabut dan benamkan tanaman bergejala (eradikasi selektif) sesegera mungkin.",
+      "Kendalikan Wereng Hijau dengan perangkap lampu dan musuh alami (laba-laba, kumbang kubah).",
+      "Gunakan pestisida nabati ekstrak mimba (azadirachtin)."
+    ],
+    "chemical_active_ingredients": [
+      "Insektisida pengendali Wereng Hijau berbahan aktif Imidakloprid",
+      "Buprofezin atau Pimetrozin untuk memutus siklus nimfa wereng",
+      "Catatan: Virus tidak mempan fungisida; fokus utama basmi wereng penularnya."
+    ],
+    "prevention_tips": [
+      "Lakukan tanam serempak dalam satu hamparan luas.",
+      "Gunakan varietas tahan tungro seperti Inpari 7, Inpari 8, atau Tukad Unda."
+    ]
+  }
+}
